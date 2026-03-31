@@ -1,5 +1,5 @@
 import linear_layer as lnlr
-import functions as f
+from linear_layer import functions as f
 import json
 import os
 
@@ -30,7 +30,6 @@ for layer in layers:
     layer.rand_init()
 
 
-
 for i in range(len(layers)):
     print(f"Layer {i+1} forward node vals:")
     listlist = layers[i].DEBUG_PRINT_NODE_LINK_FWRD_VALS()
@@ -42,22 +41,4 @@ for i in range(len(layers)):
         print(node_list)
 
 savename = input("Input Network Save Name: ")
-try:
-    os.makedirs("saves",exist_ok = True)
-    f = open(("saves/"+savename+".json"),"x")
-
-    data = []
-    for layer in layers:
-        layer_data = {}
-        forward_weights = []
-        sum_bias = []
-        for node in layer.nodes:
-            forward_weights.append(node.forward_weights)
-            sum_bias.append(node.sum_bias)
-        layer_data.update({"fwd_weights":forward_weights, "sum_bias":sum_bias})
-        data.append(layer_data)
-
-    json.dump(data,f,indent=4)
-    print("Successfully saved network at \"saves/"+savename+".json\"")
-except Exception as e:
-        print(e)
+f.save(layers,savename)
